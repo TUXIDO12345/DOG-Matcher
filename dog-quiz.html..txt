@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Find Your Perfect Dog</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #f4f8fb;
+text-align: center;
+padding: 20px;
+}
+.quiz-box {
+background: white;
+padding: 20px;
+border-radius: 10px;
+max-width: 500px;
+margin: auto;
+box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+button {
+margin-top: 15px;
+padding: 10px 15px;
+border: none;
+border-radius: 5px;
+background-color: #4CAF50;
+color: white;
+cursor: pointer;
+}
+button:hover {
+background-color: #45a049;
+}
+</style>
+</head>
+<body>
+
+<h1>🐶 Find Your Perfect Dog Match</h1>
+
+<div class="quiz-box">
+<p>1. What best describes your home?</p>
+<select id="home">
+<option value="small">Small apartment</option>
+<option value="medium">Medium house</option>
+<option value="large">Large house with yard</option>
+</select>
+
+<p>2. How active are you?</p>
+<select id="activity">
+<option value="low">Not very active</option>
+<option value="medium">Moderately active</option>
+<option value="high">Very active</option>
+</select>
+
+<p>3. What kind of dog do you want?</p>
+<select id="personality">
+<option value="calm">Calm & Emotional Support</option>
+<option value="fun">Fun & Playful</option>
+</select>
+
+<br>
+<button onclick="getResult()">Find My Dog</button>
+
+<h2 id="result"></h2>
+</div>
+
+<script>
+function getResult() {
+let home = document.getElementById("home").value;
+let activity = document.getElementById("activity").value;
+let personality = document.getElementById("personality").value;
+let resultText = "";
+
+if (home === "small" && activity === "low") {
+resultText = "🐾 You match with a French Bulldog or Shih Tzu!";
+}
+else if (activity === "high" && home !== "small") {
+resultText = "🐾 You match with a Labrador Retriever or Border Collie!";
+}
+else if (personality === "calm") {
+resultText = "🐾 You match with a Golden Retriever or Cavalier King Charles Spaniel!";
+}
+else {
+resultText = "🐾 You match with a Beagle or Cocker Spaniel!";
+}
+
+document.getElementById("result").innerText = resultText;
+}
+</script>
+
+</body>
+</html>
